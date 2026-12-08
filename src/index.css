@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cm-bg: #F7F7FB;
+  --cm-surface: #FFFFFF;
+  --cm-surface-alt: #EFEFF6;
+  --cm-primary: #6D4AFF;
+  --cm-secondary: #8B5CF6;
+  --cm-text: #171923;
+  --cm-muted: #737789;
+  --cm-border: rgba(23, 25, 35, 0.09);
+  --cm-border-strong: rgba(109, 74, 255, 0.35);
+  --cm-glow: rgba(109, 74, 255, 0.14);
+  --cm-glass-bg: rgba(109, 74, 255, 0.045);
+  --cm-spot-color: rgba(109, 74, 255, 0.14);
+  --cm-grid: rgba(23, 25, 35, 0.04);
+
+  /* Triangular Reticle Custom Cursor Variables (Light Mode) */
+  --cursor-size: 24px;
+  --cursor-color: #374151;
+  --cursor-hover-color: #6D4AFF;
+  --cursor-stroke-width: 1.2px;
+  --cursor-rotation-speed: 8s;
+  --cursor-z-index: 99999;
+  --cursor-glow: rgba(109, 74, 255, 0.22);
+  color-scheme: light;
+}
+
+.dark {
+  --cm-bg: #08090D;
+  --cm-surface: #12131A;
+  --cm-surface-alt: #181922;
+  --cm-primary: #A78BFA;
+  --cm-secondary: #7C3AED;
+  --cm-text: #F8FAFC;
+  --cm-muted: #9295A3;
+  --cm-border: rgba(248, 250, 252, 0.08);
+  --cm-border-strong: rgba(167, 139, 250, 0.38);
+  --cm-glow: rgba(124, 58, 237, 0.22);
+  --cm-glass-bg: rgba(167, 139, 250, 0.065);
+  --cm-spot-color: rgba(167, 139, 250, 0.2);
+  --cm-grid: rgba(248, 250, 252, 0.035);
+
+  /* Triangular Reticle Custom Cursor Variables (Dark Mode) */
+  --cursor-size: 24px;
+  --cursor-color: #FFFFFF;
+  --cursor-hover-color: #FFFFFF;
+  --cursor-stroke-width: 1.5px;
+  --cursor-rotation-speed: 8s;
+  --cursor-z-index: 99999;
+  --cursor-glow: rgba(255, 255, 255, 0.72);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--cm-bg);
+    color: var(--cm-text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--cm-bg);
+    color: var(--cm-text);
+    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--cm-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Hide native cursor on fine-pointer desktop devices while preserving text cursor in editable fields */
+@media (hover: hover) and (pointer: fine) {
+  html.cm-custom-cursor-active body,
+  html.cm-custom-cursor-active a,
+  html.cm-custom-cursor-active button,
+  html.cm-custom-cursor-active [data-cursor="hover"],
+  html.cm-custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+
+  html.cm-custom-cursor-active input,
+  html.cm-custom-cursor-active textarea,
+  html.cm-custom-cursor-active [contenteditable="true"],
+  html.cm-custom-cursor-active [contenteditable=""] {
+    cursor: text !important;
+  }
+
+  html.cm-custom-cursor-active select {
+    cursor: pointer !important;
+  }
+}
+
+/* Disable custom reticle cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .cm-cursor-root {
+    display: none !important;
+  }
+}
+
+@keyframes cm-reticle-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cm-cursor-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  margin-left: calc(var(--cursor-size) / -2);
+  margin-top: calc(var(--cursor-size) / -2);
+  z-index: var(--cursor-z-index);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 180ms ease;
+}
+
+.cm-cursor-root.is-visible {
+  opacity: 1;
+}
+
+.cm-cursor-scale {
+  width: 100%;
+  height: 100%;
+  transform: scale(1);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), filter 200ms ease;
+  filter: drop-shadow(0 0 2px rgba(23, 25, 35, 0.08));
+}
+
+.dark .cm-cursor-scale {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 9px rgba(255, 255, 255, 0.25));
+}
+
+.cm-cursor-root.is-hovered .cm-cursor-scale {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 5px var(--cursor-glow));
+}
+
+.dark .cm-cursor-root.is-hovered .cm-cursor-scale {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.4));
+}
+
+.cm-cursor-root.is-pressed .cm-cursor-scale {
+  transform: scale(0.88);
+}
+
+.cm-cursor-root.is-hovered.is-pressed .cm-cursor-scale {
+  transform: scale(0.92);
+}
+
+.cm-cursor-spin-base {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  animation: cm-reticle-rotate var(--cursor-rotation-speed, 8s) linear infinite;
+}
+
+.cm-cursor-spin-boost {
+  transform-box: view-box;
+  transform-origin: center center;
+  animation: cm-reticle-rotate calc(var(--cursor-rotation-speed, 8s) * 0.45) linear infinite;
+  animation-play-state: paused;
+}
+
+.cm-cursor-root.is-hovered .cm-cursor-spin-boost {
+  animation-play-state: running;
+}
+
+.cm-reticle-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  color: var(--cursor-color);
+  transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cm-cursor-root.is-hovered .cm-reticle-svg {
+  color: var(--cursor-hover-color);
+}
+
+.cm-reticle-stroke {
+  stroke: currentColor;
+  stroke-width: var(--cursor-stroke-width, 1.2px);
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.cm-reticle-dot {
+  fill: currentColor;
+}
+
+.cm-reticle-arm {
+  transform: translate3d(0, 0, 0);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cm-cursor-root.is-pressed .cm-reticle-arm {
+  transform: translate3d(0, 2px, 0);
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle violet ambient lighting and architectural surface helpers */
+.cm-surface {
+  background-color: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  transition: background-color 220ms ease, border-color 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+.cm-surface-interactive:hover {
+  border-color: var(--cm-border-strong);
+  box-shadow: 0 12px 32px -12px var(--cm-glow);
+}
+
+.cm-volumetric-beam {
+  background:
+    radial-gradient(62% 48% at 78% 18%, rgba(124, 58, 237, 0.26) 0%, rgba(124, 58, 237, 0.06) 48%, transparent 78%),
+    radial-gradient(48% 42% at 18% 82%, rgba(167, 139, 250, 0.14) 0%, transparent 72%);
+}
+
+:root:not(.dark) .cm-volumetric-beam {
+  background:
+    radial-gradient(62% 48% at 78% 18%, rgba(109, 74, 255, 0.12) 0%, rgba(139, 92, 246, 0.04) 48%, transparent 78%),
+    radial-gradient(48% 42% at 18% 82%, rgba(109, 74, 255, 0.08) 0%, transparent 72%);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(146, 149, 163, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cm-cursor-spin-base,
+  .cm-cursor-spin-boost {
+    animation: none !important;
+  }
+}

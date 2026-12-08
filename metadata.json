@@ -1,0 +1,6 @@
+{
+  "name": "CampusMate",
+  "description": "Your Campus. Your World. One intelligent space to organize your academic life, discover opportunities and make your college experience better.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
