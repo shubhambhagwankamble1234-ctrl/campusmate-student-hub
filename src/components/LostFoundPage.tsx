@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, Mail, MapPin, PackageSearch, Plus, Search, X } from 'lucide-react';
 import type { LostFoundItem } from '../types/campus';
+import { PageHeader } from './PageHeader';
 
 interface LostFoundPageProps {
   items: LostFoundItem[];
@@ -67,37 +68,32 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--cm-border)]">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--cm-text)]">
-            Lost &amp; Found
-          </h1>
-          <p className="text-sm text-[var(--cm-muted)] mt-1">
-            Search campus recovery logs or report misplaced items across academic buildings.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setReportOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl bg-[var(--cm-primary)] text-white dark:text-[#08090D] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Report Item</span>
-        </button>
-      </div>
+      <PageHeader
+        title="Lost & Found"
+        description="Search campus recovery logs or report misplaced items across academic buildings."
+        actions={
+          <button
+            type="button"
+            onClick={() => setReportOpen(true)}
+            className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Report Item</span>
+          </button>
+        }
+      />
 
       {/* Filters & Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--cm-surface)] border border-[var(--cm-border)] overflow-x-auto">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex items-center gap-1 p-1 h-9 rounded-lg bg-[var(--cm-surface)] border border-[var(--cm-border)] overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 filter === tab.id
-                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#08090D]'
+                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
                   : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
               }`}
             >
@@ -107,20 +103,20 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search items or locations..."
-            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
+            className="w-full h-9 pl-9 pr-3.5 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
           />
         </div>
       </div>
 
       {/* Items Grid */}
       {filtered.length === 0 ? (
-        <div className="cm-surface rounded-2xl p-12 text-center">
+        <div className="cm-surface rounded-xl p-12 text-center">
           <PackageSearch className="w-8 h-8 text-[var(--cm-muted)] mx-auto mb-3" />
           <p className="text-sm font-medium text-[var(--cm-text)]">No items match your search</p>
           <p className="text-xs text-[var(--cm-muted)] mt-1">
@@ -132,7 +128,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
               setFilter('all');
               setQuery('');
             }}
-            className="mt-4 px-4 py-2 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
+            className="mt-4 h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
           >
             Reset search
           </button>
@@ -142,7 +138,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="cm-surface cm-surface-interactive rounded-2xl p-5 flex flex-col justify-between"
+              className="cm-surface cm-surface-interactive rounded-xl p-5 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs mb-3">
@@ -171,7 +167,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[var(--cm-border)] flex items-center justify-between gap-3">
+              <div className="mt-5 pt-3.5 border-t border-[var(--cm-border)] flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-xs text-[var(--cm-muted)] truncate">
                   <MapPin className="w-3.5 h-3.5 text-[var(--cm-primary)] shrink-0" />
                   <span className="truncate">{item.location}</span>
@@ -199,14 +195,14 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveItem(null)}
-              className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl space-y-4"
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-md rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl space-y-4"
               role="dialog"
               aria-modal="true"
             >
@@ -222,7 +218,8 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveItem(null)}
-                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
+                  aria-label="Close item details"
+                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] hover:bg-[var(--cm-surface-alt)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -249,11 +246,11 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3">
+              <div className="flex justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setActiveItem(null)}
-                  className="px-4 py-2 text-xs font-medium rounded-xl border border-[var(--cm-border)] text-[var(--cm-muted)] cursor-pointer"
+                  className="h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
                 >
                   Close
                 </button>
@@ -264,7 +261,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                       onResolveItem(activeItem.id);
                       setActiveItem({ ...activeItem, status: 'resolved' });
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cm-primary)] text-white dark:text-[#08090D] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Mark Resolved</span>
@@ -285,22 +282,23 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setReportOpen(false)}
-              className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             />
             <motion.form
               onSubmit={handleReportSubmit}
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl space-y-4"
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-md rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl space-y-4"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold text-[var(--cm-text)]">Report Lost or Found Item</h3>
                 <button
                   type="button"
                   onClick={() => setReportOpen(false)}
-                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
+                  aria-label="Close modal"
+                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] hover:bg-[var(--cm-surface-alt)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -308,22 +306,22 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">Report Type</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Report Type</label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as 'lost' | 'found')}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                   >
                     <option value="lost">Lost Item</option>
                     <option value="found">Found Item</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">Category</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Category</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                   >
                     <option value="Electronics">Electronics</option>
                     <option value="Documents">Documents</option>
@@ -334,51 +332,51 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs text-[var(--cm-muted)] mb-1">Item Name</label>
+                <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Item Name</label>
                 <input
                   required
                   type="text"
                   placeholder="e.g. Silver Apple Pencil 2nd Gen"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-[var(--cm-muted)] mb-1">Campus Location</label>
+                <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Campus Location</label>
                 <input
                   required
                   type="text"
                   placeholder="e.g. Central Library 2nd Floor"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-[var(--cm-muted)] mb-1">Description</label>
+                <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Description</label>
                 <textarea
                   rows={3}
                   placeholder="Distinguishing details..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] resize-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] resize-none focus:border-[var(--cm-primary)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex justify-end gap-2.5 pt-2">
                 <button
                   type="button"
                   onClick={() => setReportOpen(false)}
-                  className="px-4 py-2 text-xs font-medium rounded-xl border border-[var(--cm-border)] text-[var(--cm-muted)] cursor-pointer"
+                  className="h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cm-primary)] text-white dark:text-[#08090D] cursor-pointer"
+                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 cursor-pointer"
                 >
                   Publish Report
                 </button>

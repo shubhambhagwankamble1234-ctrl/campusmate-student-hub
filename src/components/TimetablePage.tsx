@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Calendar, Clock, MapPin, Plus, Search, User, X } from 'lucide-react';
 import { DAYS_ORDER } from '../data/sampleData';
 import type { DayOfWeek, TimetableSession } from '../types/campus';
-import { InteractiveHover } from './InteractiveHover';
+import { PageHeader } from './PageHeader';
 
 interface TimetablePageProps {
   sessions: TimetableSession[];
@@ -83,38 +83,30 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--cm-border)]">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--cm-text)]">
-            Weekly Timetable
-          </h1>
-          <p className="text-sm text-[var(--cm-muted)] mt-1">
-            Semester VI class schedule, room allocations, and attendance records.
-          </p>
-        </div>
-
-        <InteractiveHover variant="cta" cursorLabel="ADD">
+      <PageHeader
+        title="Weekly Timetable"
+        description="Semester VI class schedule, room allocations, and attendance records."
+        actions={
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl bg-[var(--cm-primary)] text-white dark:text-[#08090D] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Class</span>
           </button>
-        </InteractiveHover>
-      </div>
+        }
+      />
 
       {/* Filter Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--cm-surface)] border border-[var(--cm-border)] overflow-x-auto">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex items-center gap-1 p-1 h-9 rounded-lg bg-[var(--cm-surface)] border border-[var(--cm-border)] overflow-x-auto">
           <button
             type="button"
             onClick={() => setSelectedDay('ALL')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               selectedDay === 'ALL'
-                ? 'bg-[var(--cm-primary)] text-white dark:text-[#08090D]'
+                ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
                 : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
             }`}
           >
@@ -125,9 +117,9 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               key={day}
               type="button"
               onClick={() => setSelectedDay(day)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedDay === day
-                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#08090D]'
+                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
                   : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
               }`}
             >
@@ -137,20 +129,20 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by course, room, faculty..."
-            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
+            className="w-full h-9 pl-9 pr-3.5 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Schedule Grid */}
+      {/* Schedule Grid — Unboxed Day Columns with Clean Session Cards */}
       {filteredSessions.length === 0 ? (
-        <div className="cm-surface rounded-2xl p-12 text-center">
+        <div className="cm-surface rounded-xl p-12 text-center">
           <Calendar className="w-8 h-8 text-[var(--cm-muted)] mx-auto mb-3" />
           <p className="text-sm font-medium text-[var(--cm-text)]">No matching classes found</p>
           <p className="text-xs text-[var(--cm-muted)] mt-1">
@@ -162,14 +154,14 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               setSelectedDay('ALL');
               setQuery('');
             }}
-            className="mt-4 px-4 py-2 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
+            className="mt-4 h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
           >
             Reset filters
           </button>
         </div>
       ) : (
         <div
-          className={`grid gap-5 ${
+          className={`grid gap-6 ${
             selectedDay === 'ALL' ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'
           }`}
         >
@@ -179,8 +171,8 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               .sort((a, b) => a.startTime.localeCompare(b.startTime));
 
             return (
-              <section key={day} className="cm-surface rounded-2xl p-5 flex flex-col">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--cm-border)]">
+              <section key={day} className="flex flex-col space-y-3">
+                <div className="flex items-center justify-between pb-2.5 border-b border-[var(--cm-border)]">
                   <h2 className="text-sm font-semibold text-[var(--cm-text)]">{day}</h2>
                   <span className="font-mono-tabular text-xs text-[var(--cm-muted)]">
                     {dayItems.length} {dayItems.length === 1 ? 'session' : 'sessions'}
@@ -188,37 +180,31 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
                 </div>
 
                 {dayItems.length === 0 ? (
-                  <p className="text-xs text-[var(--cm-muted)] py-6 text-center">
+                  <div className="rounded-xl border border-dashed border-[var(--cm-border)] py-8 text-center text-xs text-[var(--cm-muted)]">
                     No classes scheduled.
-                  </p>
+                  </div>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     {dayItems.map((session) => (
-                      <InteractiveHover
+                      <button
                         key={session.id}
-                        variant="card"
-                        cursorLabel="VIEW"
-                        radiusClassName="rounded-xl"
+                        type="button"
+                        onClick={() => setActiveSession(session)}
+                        className="w-full text-left p-4 rounded-xl cm-surface cm-surface-interactive cursor-pointer"
                       >
-                        <button
-                          type="button"
-                          onClick={() => setActiveSession(session)}
-                          className="w-full text-left p-3.5 rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface-alt)]/55 transition-all duration-150 cursor-pointer"
-                        >
-                          <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[var(--cm-primary)]">
-                            <span>
-                              {session.startTime} – {session.endTime}
-                            </span>
-                            <span>{session.room}</span>
-                          </div>
-                          <p className="text-sm font-medium text-[var(--cm-text)] mt-1.5">
-                            {session.title}
-                          </p>
-                          <p className="text-xs text-[var(--cm-muted)] mt-1">
-                            {session.courseCode} · {session.type} · {session.instructor}
-                          </p>
-                        </button>
-                      </InteractiveHover>
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[var(--cm-primary)]">
+                          <span>
+                            {session.startTime} – {session.endTime}
+                          </span>
+                          <span>{session.room}</span>
+                        </div>
+                        <p className="text-sm font-medium text-[var(--cm-text)] mt-1.5">
+                          {session.title}
+                        </p>
+                        <p className="text-xs text-[var(--cm-muted)] mt-1">
+                          {session.courseCode} · {session.type} · {session.instructor}
+                        </p>
+                      </button>
                     ))}
                   </div>
                 )}
@@ -237,14 +223,14 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveSession(null)}
-              className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl"
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-md rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl"
               role="dialog"
               aria-modal="true"
             >
@@ -261,7 +247,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
                   type="button"
                   onClick={() => setActiveSession(null)}
                   aria-label="Close session details"
-                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
+                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] hover:bg-[var(--cm-surface-alt)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -315,22 +301,23 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setAddModalOpen(false)}
-              className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             />
             <motion.form
               onSubmit={handleCreateSession}
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl space-y-4"
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-md rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] p-6 shadow-2xl space-y-4"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold text-[var(--cm-text)]">Add Timetable Session</h3>
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
+                  aria-label="Close modal"
+                  className="p-1.5 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] hover:bg-[var(--cm-surface-alt)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -338,11 +325,11 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">Day</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Day</label>
                   <select
                     value={formState.day}
                     onChange={(e) => setFormState({ ...formState, day: e.target.value as DayOfWeek })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                   >
                     {DAYS_ORDER.map((d) => (
                       <option key={d} value={d}>
@@ -352,13 +339,13 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">Type</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Type</label>
                   <select
                     value={formState.type}
                     onChange={(e) =>
                       setFormState({ ...formState, type: e.target.value as TimetableSession['type'] })
                     }
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                   >
                     <option value="Lecture">Lecture</option>
                     <option value="Lab">Lab</option>
@@ -370,83 +357,83 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">Course Code</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Course Code</label>
                   <input
                     required
                     type="text"
                     placeholder="e.g. CS-312"
                     value={formState.courseCode}
                     onChange={(e) => setFormState({ ...formState, courseCode: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">Room</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Room</label>
                   <input
                     type="text"
                     placeholder="e.g. LH-302"
                     value={formState.room}
                     onChange={(e) => setFormState({ ...formState, room: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs text-[var(--cm-muted)] mb-1">Course Title</label>
+                <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Course Title</label>
                 <input
                   required
                   type="text"
                   placeholder="e.g. Cloud Native Architecture"
                   value={formState.title}
                   onChange={(e) => setFormState({ ...formState, title: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">Start Time</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Start Time</label>
                   <input
                     type="time"
                     value={formState.startTime}
                     onChange={(e) => setFormState({ ...formState, startTime: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] font-mono-tabular"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] font-mono-tabular focus:border-[var(--cm-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[var(--cm-muted)] mb-1">End Time</label>
+                  <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">End Time</label>
                   <input
                     type="time"
                     value={formState.endTime}
                     onChange={(e) => setFormState({ ...formState, endTime: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] font-mono-tabular"
+                    className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] font-mono-tabular focus:border-[var(--cm-primary)] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs text-[var(--cm-muted)] mb-1">Instructor</label>
+                <label className="block text-xs font-medium text-[var(--cm-muted)] mb-1">Instructor</label>
                 <input
                   type="text"
                   placeholder="e.g. Dr. P. Sharma"
                   value={formState.instructor}
                   onChange={(e) => setFormState({ ...formState, instructor: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)]"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-bg)] text-[var(--cm-text)] focus:border-[var(--cm-primary)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex justify-end gap-2.5 pt-2">
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  className="px-4 py-2 text-xs font-medium rounded-xl border border-[var(--cm-border)] text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
+                  className="h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cm-primary)] text-white dark:text-[#08090D] hover:opacity-90 cursor-pointer"
+                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 cursor-pointer"
                 >
                   Save Class
                 </button>

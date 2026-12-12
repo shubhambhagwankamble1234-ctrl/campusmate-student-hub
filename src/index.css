@@ -2,19 +2,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --cm-bg: #F7F7FB;
+  --cm-bg: #F8F9FC;
   --cm-surface: #FFFFFF;
-  --cm-surface-alt: #EFEFF6;
+  --cm-surface-alt: #F1F2F6;
   --cm-primary: #6D4AFF;
   --cm-secondary: #8B5CF6;
-  --cm-text: #171923;
-  --cm-muted: #737789;
-  --cm-border: rgba(23, 25, 35, 0.09);
-  --cm-border-strong: rgba(109, 74, 255, 0.35);
-  --cm-glow: rgba(109, 74, 255, 0.14);
-  --cm-glass-bg: rgba(109, 74, 255, 0.045);
-  --cm-spot-color: rgba(109, 74, 255, 0.14);
-  --cm-grid: rgba(23, 25, 35, 0.04);
+  --cm-text: #11131C;
+  --cm-muted: #64687A;
+  --cm-border: rgba(17, 19, 28, 0.08);
+  --cm-border-strong: rgba(109, 74, 255, 0.34);
+  --cm-glow: rgba(109, 74, 255, 0.12);
+  --cm-glass-bg: rgba(109, 74, 255, 0.04);
+  --cm-spot-color: rgba(109, 74, 255, 0.1);
+  --cm-grid: rgba(17, 19, 28, 0.035);
+  --cm-card-shadow: 0 1px 2px rgba(17, 19, 28, 0.04), 0 1px 3px rgba(17, 19, 28, 0.02);
 
   /* Triangular Reticle Custom Cursor Variables (Light Mode) */
   --cursor-size: 24px;
@@ -28,19 +29,20 @@
 }
 
 .dark {
-  --cm-bg: #08090D;
-  --cm-surface: #12131A;
-  --cm-surface-alt: #181922;
+  --cm-bg: #090A0F;
+  --cm-surface: #111218;
+  --cm-surface-alt: #181A22;
   --cm-primary: #A78BFA;
   --cm-secondary: #7C3AED;
   --cm-text: #F8FAFC;
-  --cm-muted: #9295A3;
+  --cm-muted: #8E92A2;
   --cm-border: rgba(248, 250, 252, 0.08);
-  --cm-border-strong: rgba(167, 139, 250, 0.38);
-  --cm-glow: rgba(124, 58, 237, 0.22);
-  --cm-glass-bg: rgba(167, 139, 250, 0.065);
-  --cm-spot-color: rgba(167, 139, 250, 0.2);
-  --cm-grid: rgba(248, 250, 252, 0.035);
+  --cm-border-strong: rgba(167, 139, 250, 0.36);
+  --cm-glow: rgba(124, 58, 237, 0.18);
+  --cm-glass-bg: rgba(167, 139, 250, 0.05);
+  --cm-spot-color: rgba(167, 139, 250, 0.14);
+  --cm-grid: rgba(248, 250, 252, 0.03);
+  --cm-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 
   /* Triangular Reticle Custom Cursor Variables (Dark Mode) */
   --cursor-size: 24px;
@@ -67,7 +69,7 @@
     margin: 0;
     background-color: var(--cm-bg);
     color: var(--cm-text);
-    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
     overflow-x: hidden;
   }
 
@@ -234,28 +236,28 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle violet ambient lighting and architectural surface helpers */
+/* Clean SaaS surfaces */
 .cm-surface {
   background-color: var(--cm-surface);
   border: 1px solid var(--cm-border);
-  transition: background-color 220ms ease, border-color 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+  box-shadow: var(--cm-card-shadow);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .cm-surface-interactive:hover {
   border-color: var(--cm-border-strong);
-  box-shadow: 0 12px 32px -12px var(--cm-glow);
 }
 
 .cm-volumetric-beam {
   background:
-    radial-gradient(62% 48% at 78% 18%, rgba(124, 58, 237, 0.26) 0%, rgba(124, 58, 237, 0.06) 48%, transparent 78%),
-    radial-gradient(48% 42% at 18% 82%, rgba(167, 139, 250, 0.14) 0%, transparent 72%);
+    radial-gradient(58% 44% at 78% 18%, rgba(124, 58, 237, 0.18) 0%, rgba(124, 58, 237, 0.04) 48%, transparent 76%),
+    radial-gradient(46% 40% at 18% 82%, rgba(167, 139, 250, 0.1) 0%, transparent 72%);
 }
 
 :root:not(.dark) .cm-volumetric-beam {
   background:
-    radial-gradient(62% 48% at 78% 18%, rgba(109, 74, 255, 0.12) 0%, rgba(139, 92, 246, 0.04) 48%, transparent 78%),
-    radial-gradient(48% 42% at 18% 82%, rgba(109, 74, 255, 0.08) 0%, transparent 72%);
+    radial-gradient(58% 44% at 78% 18%, rgba(109, 74, 255, 0.09) 0%, rgba(139, 92, 246, 0.03) 48%, transparent 76%),
+    radial-gradient(46% 40% at 18% 82%, rgba(109, 74, 255, 0.06) 0%, transparent 72%);
 }
 
 /* Custom minimal scrollbar */

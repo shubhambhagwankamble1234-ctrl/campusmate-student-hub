@@ -38,6 +38,7 @@ const THEME_STORAGE_KEY = 'campusmate_theme';
 export default function App() {
   const [stage, setStage] = useState<AppStage>('passkey');
   const [activePage, setActivePage] = useState<WorkspacePage>('dashboard');
+  const [settingsTab, setSettingsTab] = useState<'profile' | 'preferences'>('preferences');
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -165,6 +166,13 @@ export default function App() {
     setNotifications(INITIAL_NOTIFICATIONS);
   };
 
+  const handleWorkspaceNavigate = (page: WorkspacePage, tab?: 'profile' | 'preferences') => {
+    if (page === 'settings') {
+      setSettingsTab(tab ?? 'preferences');
+    }
+    setActivePage(page);
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <CustomCursor />
@@ -194,7 +202,7 @@ export default function App() {
           <DashboardShell
             key="stage-workspace"
             activePage={activePage}
-            onNavigate={setActivePage}
+            onNavigate={handleWorkspaceNavigate}
             theme={theme}
             onToggleTheme={toggleTheme}
             profile={profile}
@@ -218,7 +226,7 @@ export default function App() {
                 assignments={assignments}
                 events={events}
                 studyGoals={studyGoals}
-                onNavigate={setActivePage}
+                onNavigate={handleWorkspaceNavigate}
                 onToggleAssignment={handleToggleAssignment}
                 onToggleEventRegistration={handleToggleEventRegistration}
                 onToggleStudyGoal={handleToggleStudyGoal}
@@ -269,6 +277,7 @@ export default function App() {
 
             {activePage === 'settings' && (
               <SettingsPage
+                initialTab={settingsTab}
                 theme={theme}
                 onSetTheme={setTheme}
                 profile={profile}

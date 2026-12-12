@@ -18,7 +18,7 @@ import type {
   WorkspacePage,
 } from '../types/campus';
 import { StudyRhythmChart } from './StudyRhythmChart';
-import { InteractiveHover } from './InteractiveHover';
+import { PageHeader } from './PageHeader';
 
 interface DashboardOverviewProps {
   profile: UserProfile;
@@ -79,7 +79,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
     {
       label: 'Upcoming Classes',
       value: String(todaySessions.length),
-      subtext: todaySessions[0] ? `Next: ${todaySessions[0].courseCode} at ${todaySessions[0].startTime}` : 'No sessions today',
+      subtext: todaySessions[0]
+        ? `Next: ${todaySessions[0].courseCode} at ${todaySessions[0].startTime}`
+        : 'No sessions today',
       actionLabel: 'Schedule',
       target: 'timetable' as WorkspacePage,
     },
@@ -96,86 +98,72 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 12 },
+          initial: { opacity: 0, y: 10 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.35, delay, ease: [0.16, 1, 0.3, 1] as const },
+          transition: { duration: 0.28, delay, ease: [0.16, 1, 0.3, 1] as const },
         };
 
   return (
-    <div className="space-y-8">
-      {/* Editorial Welcome Header */}
-      <motion.section
-        {...cardMotion(0)}
-        className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--cm-border)]"
-      >
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--cm-text)] text-balance">
-            Good morning, {profile.firstName}.
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--cm-muted)] mt-1.5">
-            Make today productive.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <InteractiveHover variant="cta" cursorLabel="OPEN">
+    <div className="space-y-6">
+      <PageHeader
+        title={`Good morning, ${profile.firstName}.`}
+        description="Make today productive."
+        actions={
+          <>
             <button
               type="button"
               onClick={() => onNavigate('study-planner')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] hover:border-[var(--cm-border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] hover:border-[var(--cm-border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5 text-[var(--cm-primary)]" />
               <span>Start Focus Session</span>
             </button>
-          </InteractiveHover>
-          <InteractiveHover variant="cta" cursorLabel="VIEW">
             <button
               type="button"
               onClick={() => onNavigate('assignments')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#08090D] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Review Deadlines</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
-          </InteractiveHover>
-        </div>
-      </motion.section>
+          </>
+        }
+      />
 
       {/* 4 Core KPI Statistics */}
       <section aria-label="Academic statistics" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {stats.map((stat, idx) => (
-          <InteractiveHover key={stat.label} variant="card" cursorLabel="OPEN" radiusClassName="rounded-xl">
-            <motion.button
-              type="button"
-              onClick={() => onNavigate(stat.target)}
-              {...cardMotion(0.04 * (idx + 1))}
-              className="w-full h-full cm-surface rounded-xl p-5 text-left flex flex-col justify-between gap-4 cursor-pointer"
-            >
-              <div className="flex items-center justify-between w-full">
-                <span className="text-xs font-medium text-[var(--cm-muted)]">{stat.label}</span>
-                <span className="text-[11px] font-medium text-[var(--cm-primary)]">{stat.actionLabel}</span>
-              </div>
-              <div>
-                <p className="font-mono-tabular text-3xl font-semibold tracking-tight text-[var(--cm-text)]">
-                  {stat.value}
-                </p>
-                <p className="text-xs text-[var(--cm-muted)] mt-1.5 truncate">{stat.subtext}</p>
-              </div>
-            </motion.button>
-          </InteractiveHover>
+          <motion.button
+            key={stat.label}
+            type="button"
+            onClick={() => onNavigate(stat.target)}
+            {...cardMotion(0.03 * (idx + 1))}
+            className="w-full cm-surface cm-surface-interactive rounded-xl p-5 text-left flex flex-col justify-between gap-4 cursor-pointer"
+          >
+            <div className="flex items-center justify-between w-full gap-2">
+              <span className="text-xs font-medium text-[var(--cm-muted)]">{stat.label}</span>
+              <span className="text-[11px] font-medium text-[var(--cm-primary)]">{stat.actionLabel}</span>
+            </div>
+            <div>
+              <p className="font-mono-tabular text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--cm-text)]">
+                {stat.value}
+              </p>
+              <p className="text-xs text-[var(--cm-muted)] mt-1.5 truncate">{stat.subtext}</p>
+            </div>
+          </motion.button>
         ))}
       </section>
 
-      {/* Main Content Grid: Today's Timetable + Study Cadence & Goals */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {/* Main Content Grid: Today's Timetable + Weekly Study Cadence */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Today's Timetable */}
         <motion.section
-          {...cardMotion(0.16)}
-          className="lg:col-span-7 cm-surface rounded-2xl p-6 flex flex-col"
+          {...cardMotion(0.12)}
+          className="lg:col-span-7 cm-surface rounded-xl p-5 sm:p-6 flex flex-col"
         >
-          <div className="flex items-center justify-between gap-4 mb-5">
+          <div className="flex items-center justify-between gap-4 mb-4">
             <div>
-              <h2 className="text-base font-semibold text-[var(--cm-text)]">Today&apos;s Timetable</h2>
+              <h2 className="text-sm font-semibold text-[var(--cm-text)]">Today&apos;s Timetable</h2>
               <p className="text-xs text-[var(--cm-muted)] mt-0.5">
                 Monday Schedule · {todaySessions.length} sessions
               </p>
@@ -195,34 +183,33 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               No lectures scheduled for today.
             </div>
           ) : (
-            <div className="space-y-2">
+            <div className="divide-y divide-[var(--cm-border)]">
               {todaySessions.map((session) => (
-                <InteractiveHover key={session.id} variant="nav" cursorLabel="VIEW">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('timetable')}
-                    className="w-full text-left px-3 py-3 rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface-alt)]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer"
-                  >
-                    <div className="flex items-start sm:items-center gap-4 min-w-0">
-                      <div className="font-mono-tabular text-xs text-[var(--cm-muted)] w-24 shrink-0">
-                        {session.startTime} – {session.endTime}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-[var(--cm-text)] truncate">
-                          {session.title}
-                        </p>
-                        <p className="text-xs text-[var(--cm-muted)] mt-0.5 truncate">
-                          {session.courseCode} · {session.type} · {session.instructor}
-                        </p>
-                      </div>
+                <button
+                  key={session.id}
+                  type="button"
+                  onClick={() => onNavigate('timetable')}
+                  className="w-full text-left py-3 first:pt-1 last:pb-1 px-2 -mx-2 rounded-lg hover:bg-[var(--cm-surface-alt)]/55 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 min-w-0">
+                    <div className="font-mono-tabular text-xs text-[var(--cm-muted)] sm:w-24 shrink-0">
+                      {session.startTime} – {session.endTime}
                     </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-[var(--cm-text)] truncate">
+                        {session.title}
+                      </p>
+                      <p className="text-xs text-[var(--cm-muted)] mt-0.5 truncate">
+                        {session.courseCode} · {session.type} · {session.instructor}
+                      </p>
+                    </div>
+                  </div>
 
-                    <div className="flex items-center gap-2 text-xs font-mono-tabular text-[var(--cm-text)] shrink-0 pl-28 sm:pl-0">
-                      <MapPin className="w-3.5 h-3.5 text-[var(--cm-primary)]" />
-                      <span>{session.room}</span>
-                    </div>
-                  </button>
-                </InteractiveHover>
+                  <div className="flex items-center gap-1.5 text-xs font-mono-tabular text-[var(--cm-text)] shrink-0">
+                    <MapPin className="w-3.5 h-3.5 text-[var(--cm-primary)] shrink-0" />
+                    <span>{session.room}</span>
+                  </div>
+                </button>
               ))}
             </div>
           )}
@@ -230,25 +217,25 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
         {/* Weekly Study Rhythm Chart */}
         <motion.section
-          {...cardMotion(0.2)}
-          className="lg:col-span-5 cm-surface rounded-2xl p-6 flex flex-col justify-between"
+          {...cardMotion(0.16)}
+          className="lg:col-span-5 cm-surface rounded-xl p-5 sm:p-6 flex flex-col justify-between"
         >
           <StudyRhythmChart />
         </motion.section>
       </div>
 
       {/* Second Row: Assignments + Study Planner + Campus Events */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Assignments Snapshot */}
         <motion.section
-          {...cardMotion(0.24)}
-          className="lg:col-span-5 cm-surface rounded-2xl p-6"
+          {...cardMotion(0.2)}
+          className="lg:col-span-5 cm-surface rounded-xl p-5 sm:p-6"
         >
-          <div className="flex items-center justify-between gap-4 mb-5">
+          <div className="flex items-center justify-between gap-4 mb-4">
             <div>
-              <h2 className="text-base font-semibold text-[var(--cm-text)]">Assignments</h2>
+              <h2 className="text-sm font-semibold text-[var(--cm-text)]">Assignments</h2>
               <p className="text-xs text-[var(--cm-muted)] mt-0.5">
-                Click any item to toggle submission
+                Click any item to toggle completion
               </p>
             </div>
             <button
@@ -276,7 +263,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                     <span
                       className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
                         isDone
-                          ? 'bg-[var(--cm-primary)] border-[var(--cm-primary)] text-white dark:text-[#08090D]'
+                          ? 'bg-[var(--cm-primary)] border-[var(--cm-primary)] text-white dark:text-[#090A0F]'
                           : 'border-[var(--cm-border-strong)] group-hover:border-[var(--cm-primary)]'
                       }`}
                     >
@@ -315,12 +302,12 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
         {/* Study Planner Goals */}
         <motion.section
-          {...cardMotion(0.28)}
-          className="lg:col-span-4 cm-surface rounded-2xl p-6"
+          {...cardMotion(0.24)}
+          className="lg:col-span-4 cm-surface rounded-xl p-5 sm:p-6"
         >
-          <div className="flex items-center justify-between gap-4 mb-5">
+          <div className="flex items-center justify-between gap-4 mb-4">
             <div>
-              <h2 className="text-base font-semibold text-[var(--cm-text)]">Study Planner</h2>
+              <h2 className="text-sm font-semibold text-[var(--cm-text)]">Study Planner</h2>
               <p className="text-xs text-[var(--cm-muted)] mt-0.5">
                 Daily goal progress
               </p>
@@ -382,7 +369,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${pct}%` }}
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                       className="h-full rounded-full bg-[var(--cm-primary)]"
                     />
                   </div>
@@ -394,13 +381,13 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
         {/* Campus Events Snapshot */}
         <motion.section
-          {...cardMotion(0.32)}
-          className="lg:col-span-3 cm-surface rounded-2xl p-6 flex flex-col justify-between"
+          {...cardMotion(0.28)}
+          className="lg:col-span-3 cm-surface rounded-xl p-5 sm:p-6 flex flex-col justify-between"
         >
           <div>
-            <div className="flex items-center justify-between gap-3 mb-5">
+            <div className="flex items-center justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-base font-semibold text-[var(--cm-text)]">Campus Events</h2>
+                <h2 className="text-sm font-semibold text-[var(--cm-text)]">Campus Events</h2>
                 <p className="text-xs text-[var(--cm-muted)] mt-0.5">Upcoming activities</p>
               </div>
               <button
@@ -412,32 +399,30 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="divide-y divide-[var(--cm-border)]">
               {events.slice(0, 3).map((evt) => (
-                <InteractiveHover key={evt.id} variant="nav" cursorLabel="EXPLORE">
-                  <div className="p-3 rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface-alt)]/30">
-                    <p className="text-[11px] font-mono-tabular text-[var(--cm-primary)]">
-                      {evt.category} · {evt.dateLabel}
-                    </p>
-                    <p className="text-xs font-medium text-[var(--cm-text)] mt-1 line-clamp-2">
-                      {evt.title}
-                    </p>
-                    <div className="flex items-center justify-between gap-2 mt-2">
-                      <span className="text-[11px] text-[var(--cm-muted)] truncate">{evt.venue}</span>
-                      <button
-                        type="button"
-                        onClick={() => onToggleEventRegistration(evt.id)}
-                        className={`text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer ${
-                          evt.registered
-                            ? 'text-emerald-500'
-                            : 'text-[var(--cm-primary)] hover:underline'
-                        }`}
-                      >
-                        {evt.registered ? 'Registered' : 'RSVP'}
-                      </button>
-                    </div>
+                <div key={evt.id} className="py-3 first:pt-1 last:pb-1">
+                  <p className="text-[11px] font-mono-tabular text-[var(--cm-primary)]">
+                    {evt.category} · {evt.dateLabel}
+                  </p>
+                  <p className="text-xs font-medium text-[var(--cm-text)] mt-1 line-clamp-2">
+                    {evt.title}
+                  </p>
+                  <div className="flex items-center justify-between gap-2 mt-1.5">
+                    <span className="text-[11px] text-[var(--cm-muted)] truncate">{evt.venue}</span>
+                    <button
+                      type="button"
+                      onClick={() => onToggleEventRegistration(evt.id)}
+                      className={`text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                        evt.registered
+                          ? 'text-emerald-500'
+                          : 'text-[var(--cm-primary)] hover:underline'
+                      }`}
+                    >
+                      {evt.registered ? 'Registered' : 'RSVP'}
+                    </button>
                   </div>
-                </InteractiveHover>
+                </div>
               ))}
             </div>
           </div>
@@ -445,7 +430,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('events')}
-            className="mt-5 w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-border-strong)] text-[var(--cm-text)] transition-colors cursor-pointer"
+            className="mt-4 w-full h-9 inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-border-strong)] text-[var(--cm-text)] transition-colors cursor-pointer"
           >
             <CalendarClock className="w-3.5 h-3.5 text-[var(--cm-primary)]" />
             <span>Browse All Events</span>

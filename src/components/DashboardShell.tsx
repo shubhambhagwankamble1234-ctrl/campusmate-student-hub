@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Bell,
@@ -28,11 +28,10 @@ import type {
   WorkspacePage,
 } from '../types/campus';
 import { BrandMark } from './BrandMark';
-import { InteractiveHover } from './InteractiveHover';
 
 interface DashboardShellProps {
   activePage: WorkspacePage;
-  onNavigate: (page: WorkspacePage) => void;
+  onNavigate: (page: WorkspacePage, settingsTab?: 'profile' | 'preferences') => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
   profile: UserProfile;
@@ -83,9 +82,28 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
   const [notifOpen, setNotifOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
+  const notifRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const unreadCount = notifications.filter((n) => !n.read).length;
+
+  useEffect(() => {
+    if (!notifOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
+        setNotifOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNotifOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [notifOpen]);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -93,7 +111,11 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
     const results: Array<{ id: string; title: string; subtitle: string; page: WorkspacePage }> = [];
 
     timetable.forEach((t) => {
-      if (t.title.toLowerCase().includes(q) || t.courseCode.toLowerCase().includes(q) || t.room.toLowerCase().includes(q)) {
+      if (
+        t.title.toLowerCase().includes(q) ||
+        t.courseCode.toLowerCase().includes(q) ||
+        t.room.toLowerCase().includes(q)
+      ) {
         results.push({
           id: t.id,
           title: `${t.courseCode} · ${t.title}`,
@@ -139,87 +161,77 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
     return results.slice(0, 6);
   }, [searchQuery, timetable, assignments, events, lostFound]);
 
-  const handleNavClick = (page: WorkspacePage) => {
-    onNavigate(page);
+  const handleNavClick = (page: WorkspacePage, tab?: 'profile' | 'preferences') => {
+    onNavigate(page, tab);
     setMobileMenuOpen(false);
   };
 
-  const SidebarContent = () => (
-    <div className="flex flex-col h-full justify-between py-6 px-4">
+  const renderSidebar = () => (
+    <div className="flex flex-col h-full justify-between py-5 px-3.5">
       <div>
         {/* Brand */}
         <button
           type="button"
           onClick={() => handleNavClick('dashboard')}
-          className="flex items-center gap-3 px-3 mb-8 text-left cursor-pointer group"
+          className="flex items-center gap-2.5 px-2.5 h-9 mb-6 text-left cursor-pointer"
         >
-          <BrandMark className="w-7 h-7 text-[var(--cm-text)]" />
-          <span className="text-lg font-semibold tracking-tight text-[var(--cm-text)]">
+          <BrandMark className="w-6 h-6 text-[var(--cm-text)] shrink-0" />
+          <span className="text-base font-semibold tracking-tight text-[var(--cm-text)]">
             CampusMate
           </span>
         </button>
 
-        {/* Navigation Links */}
-        <nav aria-label="Workspace navigation" className="space-y-1.5">
+        {/* Primary Navigation */}
+        <div className="px-2.5 mb-2">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--cm-muted)]">
+            Workspace
+          </p>
+        </div>
+
+        <nav aria-label="Workspace navigation" className="space-y-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activePage === item.id;
             return (
-              <InteractiveHover
+              <button
                 key={item.id}
-                variant="nav"
-                cursorLabel={isActive ? 'ACTIVE' : 'OPEN'}
+                type="button"
+                onClick={() => handleNavClick(item.id, item.id === 'settings' ? 'preferences' : undefined)}
+                className={`w-full flex items-center gap-3 px-2.5 h-9 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-[var(--cm-surface-alt)] text-[var(--cm-text)] border border-[var(--cm-border)]'
+                    : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)] hover:bg-[var(--cm-surface-alt)]/55 border border-transparent'
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className={`relative w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'text-[var(--cm-text)]'
-                      : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    isActive ? 'text-[var(--cm-primary)]' : 'text-[var(--cm-muted)]'
                   }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId={prefersReducedMotion ? undefined : 'sidebarActivePill'}
-                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[var(--cm-surface-alt)] border border-[var(--cm-border-strong)]"
-                    />
-                  )}
-                  <Icon
-                    className={`relative z-10 w-4 h-4 shrink-0 ${
-                      isActive ? 'text-[var(--cm-primary)]' : ''
-                    }`}
-                  />
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              </InteractiveHover>
+                />
+                <span>{item.label}</span>
+              </button>
             );
           })}
         </nav>
       </div>
 
-      {/* Bottom Workspace Actions */}
-      <div className="pt-5 border-t border-[var(--cm-border)] space-y-1">
+      {/* Bottom Workspace Controls */}
+      <div className="pt-4 border-t border-[var(--cm-border)] space-y-1">
         <button
           type="button"
           onClick={onOpenIntro}
-          data-cursor="hover"
-          data-cursor-label="DISCOVER"
-          className="w-full flex items-center gap-3 px-3.5 py-2 text-xs font-medium text-[var(--cm-muted)] hover:text-[var(--cm-text)] rounded-lg hover:bg-[var(--cm-surface-alt)]/60 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-3 px-2.5 h-8 text-xs font-medium text-[var(--cm-muted)] hover:text-[var(--cm-text)] rounded-lg hover:bg-[var(--cm-surface-alt)]/55 transition-colors cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-          <span>View Intro Showcase</span>
+          <span>View Intro</span>
         </button>
         <button
           type="button"
           onClick={onLockApp}
-          data-cursor="hover"
-          data-cursor-label="LOCK"
-          className="w-full flex items-center gap-3 px-3.5 py-2 text-xs font-medium text-[var(--cm-muted)] hover:text-[var(--cm-text)] rounded-lg hover:bg-[var(--cm-surface-alt)]/60 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-3 px-2.5 h-8 text-xs font-medium text-[var(--cm-muted)] hover:text-[var(--cm-text)] rounded-lg hover:bg-[var(--cm-surface-alt)]/55 transition-colors cursor-pointer"
         >
           <Lock className="w-3.5 h-3.5 shrink-0" />
-          <span>Lock Passkey Screen</span>
+          <span>Lock Session</span>
         </button>
       </div>
     </div>
@@ -227,12 +239,9 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
 
   return (
     <div className="min-h-screen bg-[var(--cm-bg)] text-[var(--cm-text)] flex transition-colors duration-200">
-      {/* Subtle Ambient Background Lighting */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 cm-volumetric-beam opacity-50" />
-
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-[var(--cm-border)] bg-[var(--cm-surface)]/85 backdrop-blur-md sticky top-0 h-screen z-20">
-        <SidebarContent />
+      <aside className="hidden lg:block w-60 shrink-0 border-r border-[var(--cm-border)] bg-[var(--cm-surface)] sticky top-0 h-screen z-20">
+        {renderSidebar()}
       </aside>
 
       {/* Mobile Sidebar Drawer */}
@@ -244,24 +253,24 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/55 backdrop-blur-xs"
             />
             <motion.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-68 max-w-[82vw] h-full bg-[var(--cm-surface)] border-r border-[var(--cm-border)]"
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-64 max-w-[82vw] h-full bg-[var(--cm-surface)] border-r border-[var(--cm-border)]"
             >
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="absolute top-5 right-4 p-2 rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] cursor-pointer"
+                className="absolute top-4 right-3 w-8 h-8 flex items-center justify-center rounded-lg text-[var(--cm-muted)] hover:text-[var(--cm-text)] hover:bg-[var(--cm-surface-alt)] cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
-              <SidebarContent />
+              {renderSidebar()}
             </motion.aside>
           </div>
         )}
@@ -269,31 +278,31 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
 
       {/* Main Column */}
       <div className="relative z-10 flex-1 flex flex-col min-w-0">
-        {/* Top Bar: Search, Notifications, Theme Toggle, User Profile */}
-        <header className="sticky top-0 z-30 border-b border-[var(--cm-border)] bg-[var(--cm-bg)]/85 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-3.5">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            {/* Left: Mobile Menu + Live Search */}
-            <div className="flex items-center gap-3 flex-1 max-w-md relative">
+        {/* Top Bar */}
+        <header className="sticky top-0 z-30 h-16 border-b border-[var(--cm-border)] bg-[var(--cm-bg)]/90 backdrop-blur-md px-4 sm:px-6 lg:px-8 flex items-center">
+          <div className="w-full max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+            {/* Left: Mobile Menu + Search */}
+            <div className="flex items-center gap-2.5 flex-1 max-w-md relative min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="lg:hidden p-2 rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] cursor-pointer"
+                className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] shrink-0 cursor-pointer"
               >
                 <Menu className="w-4 h-4" />
               </button>
 
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
-                  placeholder="Search classes, assignments, events..."
+                  placeholder="Search classes, tasks, events..."
                   aria-label="Search campus workspace"
-                  className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none transition-colors"
+                  className="w-full h-9 pl-9 pr-3.5 text-sm rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none transition-colors"
                 />
 
                 {/* Search Results Dropdown */}
@@ -327,18 +336,18 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
             </div>
 
             {/* Right: Notifications, Theme Toggle, Profile */}
-            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               {/* Notifications */}
-              <div className="relative">
+              <div className="relative" ref={notifRef}>
                 <button
                   type="button"
                   onClick={() => setNotifOpen((prev) => !prev)}
                   aria-label={`Notifications (${unreadCount} unread)`}
-                  className="relative p-2.5 rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] hover:border-[var(--cm-border-strong)] transition-colors cursor-pointer"
+                  className="relative w-9 h-9 flex items-center justify-center rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] hover:border-[var(--cm-border-strong)] transition-colors cursor-pointer"
                 >
                   <Bell className="w-4 h-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[var(--cm-primary)] text-white dark:text-[#08090D] text-[10px] font-mono-tabular font-semibold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[var(--cm-primary)] text-white dark:text-[#090A0F] text-[10px] font-mono-tabular font-semibold flex items-center justify-center">
                       {unreadCount}
                     </span>
                   )}
@@ -350,8 +359,8 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 4 }}
-                      transition={{ duration: 0.16 }}
-                      className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-[var(--cm-border)] bg-[var(--cm-surface)] shadow-2xl overflow-hidden z-50"
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 mt-2 w-80 sm:w-96 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] shadow-xl overflow-hidden z-50"
                     >
                       <div className="px-4 py-3 border-b border-[var(--cm-border)] flex items-center justify-between">
                         <span className="text-xs font-semibold text-[var(--cm-text)]">Notifications</span>
@@ -376,7 +385,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
                               setNotifOpen(false);
                             }}
                             className={`w-full px-4 py-3 text-left hover:bg-[var(--cm-surface-alt)] transition-colors cursor-pointer ${
-                              n.read ? 'opacity-70' : ''
+                              n.read ? 'opacity-65' : ''
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
@@ -399,26 +408,26 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                className="p-2.5 rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] hover:border-[var(--cm-border-strong)] transition-colors cursor-pointer"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] hover:border-[var(--cm-border-strong)] transition-colors cursor-pointer"
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
 
-              {/* User Profile Button */}
+              {/* Profile Button */}
               <button
                 type="button"
-                onClick={() => onNavigate('settings')}
-                className="flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-xl border border-[var(--cm-border)] bg-[var(--cm-surface)] hover:border-[var(--cm-border-strong)] transition-colors cursor-pointer"
+                onClick={() => onNavigate('settings', 'profile')}
+                className="h-9 flex items-center gap-2.5 pl-1.5 pr-2.5 sm:pr-3 rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] hover:border-[var(--cm-border-strong)] transition-colors cursor-pointer"
               >
                 <img
                   src={profile.avatar}
                   alt={profile.name}
                   referrerPolicy="no-referrer"
-                  className="w-7 h-7 rounded-lg object-cover bg-[var(--cm-surface-alt)]"
+                  className="w-6 h-6 rounded-md object-cover bg-[var(--cm-surface-alt)]"
                 />
                 <div className="hidden sm:block text-left">
-                  <p className="text-xs font-semibold text-[var(--cm-text)] leading-none">{profile.name}</p>
-                  <p className="text-[10px] text-[var(--cm-muted)] mt-1 leading-none">{profile.semester}</p>
+                  <p className="text-xs font-medium text-[var(--cm-text)] leading-none">{profile.name}</p>
+                  <p className="text-[10px] text-[var(--cm-muted)] mt-0.5 leading-none">{profile.semester}</p>
                 </div>
               </button>
             </div>
@@ -426,15 +435,15 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
         </header>
 
         {/* Page Viewport */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-8">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="max-w-7xl mx-auto">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePage}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               >
                 {children}
               </motion.div>
