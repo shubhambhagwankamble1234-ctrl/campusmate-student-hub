@@ -2,47 +2,53 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --cm-bg: #F8F9FC;
+  --cm-bg: #FAFAFA;
   --cm-surface: #FFFFFF;
-  --cm-surface-alt: #F1F2F6;
-  --cm-primary: #6D4AFF;
-  --cm-secondary: #8B5CF6;
-  --cm-text: #11131C;
-  --cm-muted: #64687A;
-  --cm-border: rgba(17, 19, 28, 0.08);
-  --cm-border-strong: rgba(109, 74, 255, 0.34);
-  --cm-glow: rgba(109, 74, 255, 0.12);
-  --cm-glass-bg: rgba(109, 74, 255, 0.04);
-  --cm-spot-color: rgba(109, 74, 255, 0.1);
-  --cm-grid: rgba(17, 19, 28, 0.035);
-  --cm-card-shadow: 0 1px 2px rgba(17, 19, 28, 0.04), 0 1px 3px rgba(17, 19, 28, 0.02);
+  --cm-surface-alt: #F3F4F6;
+  --cm-primary: #F97316;
+  --cm-primary-hover: #EA580C;
+  --cm-secondary: #C2410C;
+  --cm-accent-light: #FFEDD5;
+  --cm-accent-soft: #FFF7ED;
+  --cm-text: #1F2937;
+  --cm-muted: #6B7280;
+  --cm-border: #E5E7EB;
+  --cm-border-strong: rgba(249, 115, 22, 0.35);
+  --cm-glow: rgba(249, 115, 22, 0.1);
+  --cm-glass-bg: rgba(249, 115, 22, 0.03);
+  --cm-spot-color: rgba(249, 115, 22, 0.08);
+  --cm-grid: rgba(31, 41, 55, 0.03);
+  --cm-card-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
 
   /* Triangular Reticle Custom Cursor Variables (Light Mode) */
   --cursor-size: 24px;
   --cursor-color: #374151;
-  --cursor-hover-color: #6D4AFF;
+  --cursor-hover-color: #F97316;
   --cursor-stroke-width: 1.2px;
   --cursor-rotation-speed: 8s;
   --cursor-z-index: 99999;
-  --cursor-glow: rgba(109, 74, 255, 0.22);
+  --cursor-glow: rgba(249, 115, 22, 0.22);
   color-scheme: light;
 }
 
 .dark {
-  --cm-bg: #090A0F;
-  --cm-surface: #111218;
-  --cm-surface-alt: #181A22;
-  --cm-primary: #A78BFA;
-  --cm-secondary: #7C3AED;
-  --cm-text: #F8FAFC;
-  --cm-muted: #8E92A2;
-  --cm-border: rgba(248, 250, 252, 0.08);
-  --cm-border-strong: rgba(167, 139, 250, 0.36);
-  --cm-glow: rgba(124, 58, 237, 0.18);
-  --cm-glass-bg: rgba(167, 139, 250, 0.05);
-  --cm-spot-color: rgba(167, 139, 250, 0.14);
-  --cm-grid: rgba(248, 250, 252, 0.03);
-  --cm-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --cm-bg: #111111;
+  --cm-surface: #1C1C1C;
+  --cm-surface-alt: #262626;
+  --cm-primary: #FB923C;
+  --cm-primary-hover: #F97316;
+  --cm-secondary: #EA580C;
+  --cm-accent-light: rgba(251, 146, 60, 0.16);
+  --cm-accent-soft: #431F0A;
+  --cm-text: #FFFFFF;
+  --cm-muted: #A3A3A3;
+  --cm-border: #333333;
+  --cm-border-strong: rgba(251, 146, 60, 0.4);
+  --cm-glow: rgba(251, 146, 60, 0.12);
+  --cm-glass-bg: rgba(251, 146, 60, 0.04);
+  --cm-spot-color: rgba(251, 146, 60, 0.1);
+  --cm-grid: rgba(255, 255, 255, 0.025);
+  --cm-card-shadow: none;
 
   /* Triangular Reticle Custom Cursor Variables (Dark Mode) */
   --cursor-size: 24px;
@@ -250,14 +256,14 @@
 
 .cm-volumetric-beam {
   background:
-    radial-gradient(58% 44% at 78% 18%, rgba(124, 58, 237, 0.18) 0%, rgba(124, 58, 237, 0.04) 48%, transparent 76%),
-    radial-gradient(46% 40% at 18% 82%, rgba(167, 139, 250, 0.1) 0%, transparent 72%);
+    radial-gradient(56% 42% at 78% 18%, rgba(251, 146, 60, 0.14) 0%, rgba(234, 88, 12, 0.03) 48%, transparent 76%),
+    radial-gradient(44% 38% at 18% 82%, rgba(249, 115, 22, 0.08) 0%, transparent 72%);
 }
 
 :root:not(.dark) .cm-volumetric-beam {
   background:
-    radial-gradient(58% 44% at 78% 18%, rgba(109, 74, 255, 0.09) 0%, rgba(139, 92, 246, 0.03) 48%, transparent 76%),
-    radial-gradient(46% 40% at 18% 82%, rgba(109, 74, 255, 0.06) 0%, transparent 72%);
+    radial-gradient(56% 42% at 78% 18%, rgba(249, 115, 22, 0.07) 0%, rgba(251, 146, 60, 0.025) 48%, transparent 76%),
+    radial-gradient(44% 38% at 18% 82%, rgba(249, 115, 22, 0.04) 0%, transparent 72%);
 }
 
 /* Custom minimal scrollbar */
@@ -271,12 +277,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(146, 149, 163, 0.25);
+  background: rgba(163, 163, 163, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.45);
+  background: rgba(249, 115, 22, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

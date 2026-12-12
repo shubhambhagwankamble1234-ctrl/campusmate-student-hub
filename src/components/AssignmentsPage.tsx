@@ -82,31 +82,31 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
     <div className="space-y-6">
       <PageHeader
         title="Assignments"
-        description="Manage pending, overdue, and completed coursework submissions."
+        description="Track pending, overdue, and completed coursework submissions."
         actions={
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>New Assignment</span>
           </button>
         }
       />
 
-      {/* Filter Tabs + Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 h-9 rounded-lg bg-[var(--cm-surface)] border border-[var(--cm-border)] overflow-x-auto">
+      {/* Minimal Underline Tabs + Search */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--cm-border)]">
+        <div className="flex items-center gap-5 overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`pb-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-px ${
                 filter === tab.id
-                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
-                  : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
+                  ? 'border-[var(--cm-primary)] text-[var(--cm-primary)] font-medium'
+                  : 'border-transparent text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
               }`}
             >
               {tab.label} ({tab.count})
@@ -114,25 +114,25 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
           ))}
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative w-full md:w-64 pb-2">
+          <Search className="w-3.5 h-3.5 text-[var(--cm-muted)] absolute left-3 top-[10px] pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search coursework..."
-            className="w-full h-9 pl-9 pr-3.5 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
+            className="w-full h-8 pl-8 pr-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Assignments List — Single Clean Divided Surface */}
+      {/* Clean Divided Assignments List */}
       {filtered.length === 0 ? (
         <div className="cm-surface rounded-xl p-12 text-center">
-          <CheckSquare className="w-8 h-8 text-[var(--cm-muted)] mx-auto mb-3" />
+          <CheckSquare className="w-7 h-7 text-[var(--cm-muted)] mx-auto mb-3" />
           <p className="text-sm font-medium text-[var(--cm-text)]">No assignments in this view</p>
           <p className="text-xs text-[var(--cm-muted)] mt-1">
-            Switch tabs or add a new assignment to keep track of upcoming deadlines.
+            Switch tabs or add a new assignment to track upcoming deadlines.
           </p>
           <button
             type="button"
@@ -140,7 +140,7 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
               setFilter('all');
               setQuery('');
             }}
-            className="mt-4 h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
+            className="mt-4 h-8 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
           >
             Show all assignments
           </button>
@@ -153,16 +153,16 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
             return (
               <div
                 key={item.id}
-                className="px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--cm-surface-alt)]/40 transition-colors"
+                className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--cm-surface-alt)]/35 transition-colors"
               >
-                <div className="flex items-start gap-3.5 min-w-0">
+                <div className="flex items-start gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => onToggleAssignment(item.id)}
                     aria-label={`Toggle completion for ${item.title}`}
                     className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                       isDone
-                        ? 'bg-[var(--cm-primary)] border-[var(--cm-primary)] text-white dark:text-[#090A0F]'
+                        ? 'bg-[var(--cm-primary)] border-[var(--cm-primary)] text-white dark:text-[#111111]'
                         : 'border-[var(--cm-border-strong)] hover:border-[var(--cm-primary)]'
                     }`}
                   >
@@ -178,7 +178,8 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
                       {item.title}
                     </p>
                     <p className="text-xs text-[var(--cm-muted)] mt-0.5">
-                      {item.courseCode} · {item.subject} · Est. {item.estimatedHours}h · Priority: {item.priority}
+                      {item.courseCode} · {item.subject} · {item.estimatedHours}h
+                      {item.priority === 'High' && !isDone ? ' · High priority' : ''}
                     </p>
                   </div>
                 </div>
@@ -192,7 +193,7 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
                           ? 'text-emerald-500'
                           : isOverdue
                             ? 'text-rose-500'
-                            : 'text-[var(--cm-primary)]'
+                            : 'text-[var(--cm-muted)]'
                       }`}
                     >
                       {isDone ? 'Completed' : isOverdue ? 'Overdue' : 'Pending'}
@@ -203,9 +204,9 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
                     type="button"
                     onClick={() => onDeleteAssignment(item.id)}
                     aria-label={`Delete ${item.title}`}
-                    className="w-8 h-8 flex items-center justify-center rounded-lg text-[var(--cm-muted)] hover:text-rose-500 hover:bg-[var(--cm-surface-alt)] transition-colors cursor-pointer"
+                    className="w-7 h-7 flex items-center justify-center rounded-lg text-[var(--cm-muted)] opacity-60 hover:opacity-100 hover:text-rose-500 hover:bg-[var(--cm-surface-alt)] transition-all cursor-pointer"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -326,7 +327,7 @@ export const AssignmentsPage: React.FC<AssignmentsPageProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 cursor-pointer"
+                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors cursor-pointer"
                 >
                   Add Assignment
                 </button>

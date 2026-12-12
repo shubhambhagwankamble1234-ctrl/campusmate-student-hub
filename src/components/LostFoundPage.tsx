@@ -75,26 +75,26 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
           <button
             type="button"
             onClick={() => setReportOpen(true)}
-            className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>Report Item</span>
           </button>
         }
       />
 
-      {/* Filters & Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 h-9 rounded-lg bg-[var(--cm-surface)] border border-[var(--cm-border)] overflow-x-auto">
+      {/* Minimal Underline Tabs + Search */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--cm-border)]">
+        <div className="flex items-center gap-5 overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`pb-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-px ${
                 filter === tab.id
-                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
-                  : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
+                  ? 'border-[var(--cm-primary)] text-[var(--cm-primary)] font-medium'
+                  : 'border-transparent text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
               }`}
             >
               {tab.label}
@@ -102,14 +102,14 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
           ))}
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative w-full md:w-64 pb-2">
+          <Search className="w-3.5 h-3.5 text-[var(--cm-muted)] absolute left-3 top-[10px] pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search items or locations..."
-            className="w-full h-9 pl-9 pr-3.5 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
+            className="w-full h-8 pl-8 pr-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
           />
         </div>
       </div>
@@ -117,7 +117,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
       {/* Items Grid */}
       {filtered.length === 0 ? (
         <div className="cm-surface rounded-xl p-12 text-center">
-          <PackageSearch className="w-8 h-8 text-[var(--cm-muted)] mx-auto mb-3" />
+          <PackageSearch className="w-7 h-7 text-[var(--cm-muted)] mx-auto mb-3" />
           <p className="text-sm font-medium text-[var(--cm-text)]">No items match your search</p>
           <p className="text-xs text-[var(--cm-muted)] mt-1">
             Try clearing your filter or report a new lost or found item.
@@ -128,7 +128,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
               setFilter('all');
               setQuery('');
             }}
-            className="mt-4 h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
+            className="mt-4 h-8 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
           >
             Reset search
           </button>
@@ -141,7 +141,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
               className="cm-surface cm-surface-interactive rounded-xl p-5 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs mb-3">
+                <div className="flex items-center justify-between gap-2 text-xs mb-2.5">
                   <span className="font-mono-tabular text-[var(--cm-muted)]">
                     {item.category} · {item.dateReported}
                   </span>
@@ -149,9 +149,9 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                     className={`font-medium capitalize ${
                       item.status === 'resolved'
                         ? 'text-emerald-500'
-                        : item.status === 'found'
+                        : item.status === 'lost'
                           ? 'text-[var(--cm-primary)]'
-                          : 'text-amber-500'
+                          : 'text-[var(--cm-text)]'
                     }`}
                   >
                     {item.status}
@@ -167,9 +167,9 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                 </p>
               </div>
 
-              <div className="mt-5 pt-3.5 border-t border-[var(--cm-border)] flex items-center justify-between gap-3">
+              <div className="mt-4 pt-3 border-t border-[var(--cm-border)] flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-xs text-[var(--cm-muted)] truncate">
-                  <MapPin className="w-3.5 h-3.5 text-[var(--cm-primary)] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">{item.location}</span>
                 </span>
 
@@ -261,7 +261,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                       onResolveItem(activeItem.id);
                       setActiveItem({ ...activeItem, status: 'resolved' });
                     }}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Mark Resolved</span>
@@ -376,7 +376,7 @@ export const LostFoundPage: React.FC<LostFoundPageProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 cursor-pointer"
+                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors cursor-pointer"
                 >
                   Publish Report
                 </button>

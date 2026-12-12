@@ -49,41 +49,41 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   };
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-3xl">
       <PageHeader
-        title={activeTab === 'profile' ? 'Student Profile' : 'Settings'}
+        title="Settings"
         description={
           activeTab === 'profile'
-            ? 'Manage your student identity, academic details, and greeting across CampusMate.'
+            ? 'Manage your student identity and academic details.'
             : 'Appearance preferences and workspace session controls.'
         }
-        actions={
-          <div className="flex items-center gap-1 p-1 h-9 rounded-lg bg-[var(--cm-surface)] border border-[var(--cm-border)]">
-            <button
-              type="button"
-              onClick={() => setActiveTab('profile')}
-              className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                activeTab === 'profile'
-                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
-                  : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
-              }`}
-            >
-              Profile
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('preferences')}
-              className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                activeTab === 'preferences'
-                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
-                  : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
-              }`}
-            >
-              Preferences
-            </button>
-          </div>
-        }
       />
+
+      {/* Minimal Underline Tabs */}
+      <div className="flex items-center gap-6 border-b border-[var(--cm-border)]">
+        <button
+          type="button"
+          onClick={() => setActiveTab('profile')}
+          className={`pb-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-px ${
+            activeTab === 'profile'
+              ? 'border-[var(--cm-primary)] text-[var(--cm-primary)] font-medium'
+              : 'border-transparent text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
+          }`}
+        >
+          Profile
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('preferences')}
+          className={`pb-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-px ${
+            activeTab === 'preferences'
+              ? 'border-[var(--cm-primary)] text-[var(--cm-primary)] font-medium'
+              : 'border-transparent text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
+          }`}
+        >
+          Preferences
+        </button>
+      </div>
 
       {activeTab === 'profile' ? (
         <form onSubmit={handleSave} className="cm-surface rounded-xl p-6 space-y-6">
@@ -92,10 +92,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               src={profile.avatar}
               alt={profile.name}
               referrerPolicy="no-referrer"
-              className="w-14 h-14 rounded-xl object-cover border border-[var(--cm-border)] bg-[var(--cm-surface-alt)]"
+              className="w-12 h-12 rounded-xl object-cover border border-[var(--cm-border)] bg-[var(--cm-surface-alt)]"
             />
             <div className="min-w-0">
-              <h2 className="text-base font-semibold text-[var(--cm-text)] truncate">{profile.name}</h2>
+              <h2 className="text-sm font-semibold text-[var(--cm-text)] truncate">{profile.name}</h2>
               <p className="text-xs text-[var(--cm-muted)] mt-0.5 truncate">
                 {profile.studentId} · {profile.major}
               </p>
@@ -156,7 +156,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </div>
             <button
               type="submit"
-              className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 transition-opacity cursor-pointer"
+              className="h-8 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors cursor-pointer"
             >
               Save Profile
             </button>
@@ -169,7 +169,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <div>
               <h2 className="text-sm font-semibold text-[var(--cm-text)]">Appearance</h2>
               <p className="text-xs text-[var(--cm-muted)] mt-0.5">
-                Theme preference is saved locally in your browser.
+                Choose your workspace theme. Saved locally in your browser.
               </p>
             </div>
 
@@ -179,11 +179,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 onClick={() => onSetTheme('dark')}
                 className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                   theme === 'dark'
-                    ? 'border-[var(--cm-primary)] bg-[var(--cm-surface-alt)]/70'
+                    ? 'border-[var(--cm-primary)] bg-[var(--cm-accent-soft)]/50'
                     : 'border-[var(--cm-border)] hover:border-[var(--cm-border-strong)]'
                 }`}
               >
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between mb-1.5">
                   <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--cm-text)]">
                     <Moon className="w-4 h-4 text-[var(--cm-primary)]" />
                     Dark Theme
@@ -191,7 +191,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   {theme === 'dark' && <Check className="w-4 h-4 text-[var(--cm-primary)]" />}
                 </div>
                 <p className="text-xs text-[var(--cm-muted)]">
-                  Low-glare dark workspace with crisp contrast and violet accents.
+                  Low-glare charcoal surface with subtle orange highlights.
                 </p>
               </button>
 
@@ -200,11 +200,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 onClick={() => onSetTheme('light')}
                 className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                   theme === 'light'
-                    ? 'border-[var(--cm-primary)] bg-[var(--cm-surface-alt)]/70'
+                    ? 'border-[var(--cm-primary)] bg-[var(--cm-accent-soft)]/50'
                     : 'border-[var(--cm-border)] hover:border-[var(--cm-border-strong)]'
                 }`}
               >
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between mb-1.5">
                   <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--cm-text)]">
                     <Sun className="w-4 h-4 text-[var(--cm-primary)]" />
                     Light Theme
@@ -212,7 +212,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   {theme === 'light' && <Check className="w-4 h-4 text-[var(--cm-primary)]" />}
                 </div>
                 <p className="text-xs text-[var(--cm-muted)]">
-                  Bright daylight canvas with clean borders and clear hierarchy.
+                  Clean daylight canvas with crisp neutral borders.
                 </p>
               </button>
             </div>
@@ -221,9 +221,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           {/* Session Controls */}
           <section className="cm-surface rounded-xl p-6 space-y-4">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--cm-text)]">Session &amp; Workspace Controls</h2>
+              <h2 className="text-sm font-semibold text-[var(--cm-text)]">Session Controls</h2>
               <p className="text-xs text-[var(--cm-muted)] mt-0.5">
-                Quickly revisit the intro experience, lock your workspace, or restore default sample records.
+                Revisit the intro experience, lock your workspace, or restore sample records.
               </p>
             </div>
 
@@ -231,23 +231,23 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenIntro}
-                className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-border-strong)] text-[var(--cm-text)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 h-8 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-border-strong)] text-[var(--cm-text)] transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[var(--cm-primary)]" />
-                <span>View Hero Intro</span>
+                <span>View Intro</span>
               </button>
               <button
                 type="button"
                 onClick={onLockApp}
-                className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-border-strong)] text-[var(--cm-text)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 h-8 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-border-strong)] text-[var(--cm-text)] transition-colors cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5 text-[var(--cm-primary)]" />
-                <span>Replay Passkey Screen</span>
+                <span>Lock Screen</span>
               </button>
               <button
                 type="button"
                 onClick={onResetDemoData}
-                className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-rose-500/45 text-[var(--cm-muted)] hover:text-rose-500 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 h-8 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-rose-500/45 text-[var(--cm-muted)] hover:text-rose-500 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset Sample Data</span>

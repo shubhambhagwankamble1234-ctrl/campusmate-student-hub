@@ -42,12 +42,7 @@ export const StudyRhythmChart: React.FC = () => {
   return (
     <div className="w-full">
       <div className="flex items-center justify-between gap-4 mb-4">
-        <div>
-          <h3 className="text-sm font-semibold text-[var(--cm-text)]">Weekly Study Cadence</h3>
-          <p className="text-xs text-[var(--cm-muted)] mt-0.5">
-            Focused hours logged across subjects
-          </p>
-        </div>
+        <h3 className="text-sm font-semibold text-[var(--cm-text)]">Weekly Study Cadence</h3>
         <div className="text-right">
           <p className="font-mono-tabular text-sm font-semibold text-[var(--cm-primary)]">
             {activePoint.day} · {activePoint.hours.toFixed(1)}h

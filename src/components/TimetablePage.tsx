@@ -90,24 +90,24 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}
-            className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-3.5 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>Add Class</span>
           </button>
         }
       />
 
-      {/* Filter Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 h-9 rounded-lg bg-[var(--cm-surface)] border border-[var(--cm-border)] overflow-x-auto">
+      {/* Minimal Underline Tabs + Search */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--cm-border)]">
+        <div className="flex items-center gap-5 overflow-x-auto">
           <button
             type="button"
             onClick={() => setSelectedDay('ALL')}
-            className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`pb-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-px ${
               selectedDay === 'ALL'
-                ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
-                : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
+                ? 'border-[var(--cm-primary)] text-[var(--cm-primary)] font-medium'
+                : 'border-transparent text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
             }`}
           >
             Full Week
@@ -117,10 +117,10 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               key={day}
               type="button"
               onClick={() => setSelectedDay(day)}
-              className={`px-3 h-7 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`pb-2.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-px ${
                 selectedDay === day
-                  ? 'bg-[var(--cm-primary)] text-white dark:text-[#090A0F]'
-                  : 'text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
+                  ? 'border-[var(--cm-primary)] text-[var(--cm-primary)] font-medium'
+                  : 'border-transparent text-[var(--cm-muted)] hover:text-[var(--cm-text)]'
               }`}
             >
               {day}
@@ -128,22 +128,22 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
           ))}
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[var(--cm-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative w-full md:w-64 pb-2">
+          <Search className="w-3.5 h-3.5 text-[var(--cm-muted)] absolute left-3 top-[10px] pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by course, room, faculty..."
-            className="w-full h-9 pl-9 pr-3.5 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
+            placeholder="Filter classes or rooms..."
+            className="w-full h-8 pl-8 pr-3 text-xs rounded-lg border border-[var(--cm-border)] bg-[var(--cm-surface)] text-[var(--cm-text)] placeholder:text-[var(--cm-muted)] focus:border-[var(--cm-primary)] focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Schedule Grid — Unboxed Day Columns with Clean Session Cards */}
+      {/* Schedule Grid */}
       {filteredSessions.length === 0 ? (
         <div className="cm-surface rounded-xl p-12 text-center">
-          <Calendar className="w-8 h-8 text-[var(--cm-muted)] mx-auto mb-3" />
+          <Calendar className="w-7 h-7 text-[var(--cm-muted)] mx-auto mb-3" />
           <p className="text-sm font-medium text-[var(--cm-text)]">No matching classes found</p>
           <p className="text-xs text-[var(--cm-muted)] mt-1">
             Adjust your day filter or search query to inspect your weekly timetable.
@@ -154,7 +154,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               setSelectedDay('ALL');
               setQuery('');
             }}
-            className="mt-4 h-9 px-4 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
+            className="mt-4 h-8 px-3.5 text-xs font-medium rounded-lg border border-[var(--cm-border)] hover:border-[var(--cm-primary)] text-[var(--cm-text)] cursor-pointer"
           >
             Reset filters
           </button>
@@ -170,10 +170,17 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
               .filter((s) => s.day === day)
               .sort((a, b) => a.startTime.localeCompare(b.startTime));
 
+            const isToday = day === 'Mon';
+
             return (
-              <section key={day} className="flex flex-col space-y-3">
-                <div className="flex items-center justify-between pb-2.5 border-b border-[var(--cm-border)]">
-                  <h2 className="text-sm font-semibold text-[var(--cm-text)]">{day}</h2>
+              <section key={day} className="flex flex-col space-y-2.5">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--cm-border)]">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-sm font-semibold text-[var(--cm-text)]">{day}</h2>
+                    {isToday && (
+                      <span className="text-[11px] font-medium text-[var(--cm-primary)]">Today</span>
+                    )}
+                  </div>
                   <span className="font-mono-tabular text-xs text-[var(--cm-muted)]">
                     {dayItems.length} {dayItems.length === 1 ? 'session' : 'sessions'}
                   </span>
@@ -184,7 +191,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
                     No classes scheduled.
                   </div>
                 ) : (
-                  <div className="space-y-2.5">
+                  <div className="space-y-2">
                     {dayItems.map((session) => (
                       <button
                         key={session.id}
@@ -192,16 +199,16 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
                         onClick={() => setActiveSession(session)}
                         className="w-full text-left p-4 rounded-xl cm-surface cm-surface-interactive cursor-pointer"
                       >
-                        <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[var(--cm-primary)]">
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[var(--cm-muted)]">
                           <span>
                             {session.startTime} – {session.endTime}
                           </span>
-                          <span>{session.room}</span>
+                          <span className="text-[var(--cm-text)]">{session.room}</span>
                         </div>
                         <p className="text-sm font-medium text-[var(--cm-text)] mt-1.5">
                           {session.title}
                         </p>
-                        <p className="text-xs text-[var(--cm-muted)] mt-1">
+                        <p className="text-xs text-[var(--cm-muted)] mt-0.5">
                           {session.courseCode} · {session.type} · {session.instructor}
                         </p>
                       </button>
@@ -433,7 +440,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({ sessions, onAddSes
                 </button>
                 <button
                   type="submit"
-                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] text-white dark:text-[#090A0F] hover:opacity-90 cursor-pointer"
+                  className="h-9 px-4 text-xs font-semibold rounded-lg bg-[var(--cm-primary)] hover:bg-[var(--cm-primary-hover)] text-white dark:text-[#111111] transition-colors cursor-pointer"
                 >
                   Save Class
                 </button>
